@@ -75,6 +75,8 @@ func main() {
 |--------|-------------|
 | `FetchDocuments(ctx)` | Scrape the EDI Library page and return all document links |
 | `FetchSections(ctx)` | Fetch documents grouped by section name |
+| `FetchSectionNames(ctx)` | Fetch section names in alphabetical order |
+| `FetchIECStandards(ctx)` | Fetch all IEC standards with their associated links, sorted by number |
 | `FetchPage(ctx)` | Fetch the raw HTML of the EDI Library page |
 | `Download(ctx, doc, w)` | Download a document and write its content to a writer |
 
@@ -94,3 +96,18 @@ func main() {
 | `WithHTTPClient(hc)` | Use a custom `http.Client` |
 | `WithLibraryURL(url)` | Override the EDI Library page URL |
 | `WithBaseURL(url)` | Override the base URL for resolving relative links |
+
+### IECStandard
+
+Each `IECStandard` returned by `FetchIECStandards` contains:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `Number` | `string` | IEC standard number (e.g. `"IEC 62325-451-2"`) |
+| `Name` | `string` | Descriptive title |
+| `ImplementationGuides` | `[]IECLink` | Implementation guide PDFs |
+| `XSD` | `[]IECLink` | XML Schema Definition packages |
+| `Schemas` | `[]IECLink` | UML model and schema PDFs |
+| `Archives` | `[]IECLink` | Archived older document versions |
+
+Each `IECLink` has `Title` and `URL` fields.
