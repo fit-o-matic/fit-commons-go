@@ -28,6 +28,17 @@ Demonstrates the Backstage client by fetching all users from a Backstage instanc
 cd backstage && go run .
 ```
 
+### jira
+
+Demonstrates the Jira client by listing projects and recent issues.
+
+```bash
+export JIRA_URL="https://your-domain.atlassian.net"
+export JIRA_EMAIL="your-email@example.com"
+export JIRA_TOKEN="your-api-token"
+cd jira && go run .
+```
+
 ## Adding New Examples
 
 1. Create a directory under `examples/`

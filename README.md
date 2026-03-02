@@ -14,6 +14,7 @@ go get github.com/fit-o-matic/fit-commons-go/<package>
 |---------|-------------|
 | [httpc](./httpc/README.md) | HTTP client utilities |
 | [backstage](./backstage/README.md) | Backstage Developer Portal client |
+| [jira](./jira/README.md) | Jira REST API client |
 
 ## Requirements
 
@@ -26,6 +27,7 @@ See [examples/](./examples/README.md) for runnable examples demonstrating librar
 ```bash
 cd examples/httpc && go run .
 cd examples/backstage && go run .
+cd examples/jira && go run .  # requires JIRA_URL, JIRA_EMAIL, JIRA_TOKEN env vars
 ```
 
 ## Contributing
